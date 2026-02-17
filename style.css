@@ -1,45 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap');
+
 body {
   margin: 0;
   display: flex;
   justify-content: center;
   height: 100vh;
   align-items: center;
-  font-family: cursive;
-  background-color: #EDE8D0;
+  font-family: 'DM Sans', sans-serif;
+  background: radial-gradient(ellipse at 30% 60%, #d6cfc0 0%, #b8b3a2 50%, #a09b8c 100%);
 }
 
 .calendar-container {
-  background-color: #C9C5B1;
-  width: 300px;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  width: 280px;
   text-align: center;
-  border-radius: 10px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 8px 32px rgba(80, 75, 65, 0.2),
+    0 2px 8px rgba(80, 75, 65, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
   overflow: hidden;
+  padding-bottom: 8px;
+  animation: float-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes float-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .month {
   margin: 0;
-  background-color: #787569;
-  color: white;
-  padding: 10px;
-  font-size: 30px;
-  font-weight: bold;
+  background: linear-gradient(135deg, #6b6760 0%, #4e4b44 100%);
+  color: rgba(255, 255, 255, 0.95);
+  padding: 18px 16px 16px;
+  font-family: 'DM Serif Display', serif;
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  position: relative;
+}
+
+.month::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 2px;
 }
 
 .day {
-  font-size: 25px;
-  color: #4F4D46;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #7a7669;
+  margin-top: 22px;
+  margin-bottom: 4px;
 }
 
 .date {
-  font-size: 80px;
+  font-family: 'DM Serif Display', serif;
+  font-size: 96px;
   margin: 0;
-  font-weight: bold;
+  font-weight: 400;
+  color: #2e2c28;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
 }
 
 .year {
-  margin: 20px 0;
-  font-size: 20px;
-  color: #4F4D46;
-  font-weight: 500;
+  margin: 10px 0 18px;
+  font-size: 13px;
+  font-weight: 300;
+  letter-spacing: 0.14em;
+  color: #7a7669;
+  text-transform: uppercase;
 }
